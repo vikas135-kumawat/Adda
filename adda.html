@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page</title>
+    <style>
+        body {
+            background-color: #d3d3d3;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .left-container {
+            flex: 1;
+        }
+        .input-container {
+            background-color: rgb(202, 120, 120);
+            padding: 20px;
+            border-radius: 5px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #000000;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .output-box {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: white;
+            border: 2px solid #333;
+            border-radius: 5px;
+            width: 300px;
+            min-height: 100px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .output-box.show {
+            display: block;
+        }
+        .menu {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border: 2px solid #333;
+            border-radius: 5px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            margin-left: 30px;
+        }
+        .menu h3 {
+            margin-top: 0;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .menu-item {
+            padding: 10px;
+            margin: 8px 0;
+            background-color: #f0f0f0;
+            border-left: 4px solid #4CAF50;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .menu-item:hover {
+            background-color: #e0e0e0;
+        }
+        .cost-box {
+            padding: 20px;
+            background-color: white;
+            border: 2px solid #FF6B35;
+            border-radius: 5px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            flex-shrink: 0;
+            margin-left: 30px;
+        }
+        .cost-box h3 {
+            margin-top: 0;
+            color: #FF6B35;
+            border-bottom: 2px solid #FF6B35;
+            padding-bottom: 10px;
+        }
+        .cost-item {
+            padding: 8px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="left-container">
+        <h1>Welcome</h1>
+        <div class="input-container">
+            <label for="input1">Length:</label>
+            <input type="text" id="input1" placeholder="Enter first input">
+            
+            <label for="input2">Heigth :</label>
+            <input type="text" id="input2" placeholder="Enter second input">
+            
+            <button onclick="calculateArea()">Calculate Saman</button>
+        </div>
+        
+        <div class="output-box">
+            <h3>Result:</h3>
+            <p id="result">Your result will appear here</p>
+        </div>
+    </div>
+    
+    <div>
+        <div class="cost-box">
+            <h3>Cost Details</h3>
+            <div class="cost-item">Cost: ₹<span id="total-cost">0</span></div>
+            <div class="cost-item">Paga Cost: ₹<span id="paga-cost">0</span></div>
+            <div class="cost-item">Jali Cost: ₹<span id="jali-cost">0</span></div>
+        </div>
+        
+        <div class="menu">
+            <h3>Menu Items</h3>
+            <label for="paga-input">Paga:</label>
+            <input type="text" id="paga-input" placeholder="Enter Paga value" onchange="updateCosts()">
+            
+            <label for="jali-input">Jali:</label>
+            <input type="text" id="jali-input" placeholder="Enter Jali value" onchange="updateCosts()">
+            
+            <label for="cross-input">Cross:</label>
+            <input type="text" id="cross-input" placeholder="Enter Cross value">
+            
+            <label for="sidhi-input">Sidhi:</label>
+            <input type="text" id="sidhi-input" placeholder="Enter Sidhi value">
+        </div>
+    </div>
+    
+    <script>
+        function calculateArea() {
+            const length = document.getElementById('input1').value;
+            const height = document.getElementById('input2').value;
+            
+            if (length && height) {
+                const area = length * height;
+                let L = Math.floor(length/7);
+                if(length%7 !=0){
+                    L+=1;
+                }
+                    
+                console.log("L = " + L);
+                let H = Math.floor(height/6.5);
+                if(height < 6.5){
+                    H+=1;
+                }
+                const adda_area = (L*7) * (H*6.5);
+                const paga = (L+1)*H;
+                const jali = L*2;
+                const cross = L*H;
+                const sidhi = cross;
+                const totalCost = paga * 17.5;
+                
+                document.getElementById('result').innerHTML = 
+                    'Area: ' + area.toFixed(2) + ' sq units<br>' +
+                    'Adda Area: ' + adda_area.toFixed(2) + ' sq units<br>' +
+                    'Paga: ' + paga.toFixed(2) + ' units<br>' +
+                    'Jali: ' + jali.toFixed(2) + ' units<br>' +
+                    'Cross: ' + cross.toFixed(2) + ' units<br>' +
+                    'Sidhi: ' + sidhi.toFixed(2) + ' units<br>' +
+                    '<br><strong>Total Cost: ₹' + totalCost.toFixed(2) + ' / day.' + '</strong>';
+                
+                // Populate menu input fields
+                document.getElementById('paga-input').value = paga.toFixed(2);
+                document.getElementById('jali-input').value = jali.toFixed(2);
+                document.getElementById('cross-input').value = cross.toFixed(2);
+                document.getElementById('sidhi-input').value = sidhi.toFixed(2);
+                
+                document.querySelector('.output-box').classList.add('show');
+            } else {
+                alert('Please enter both length and height');
+            }
+        }
+        
+        function updateCosts() {
+            const pagaInput = document.getElementById('paga-input').value;
+            const jaliInput = document.getElementById('jali-input').value;
+            
+            if (pagaInput && jaliInput) {
+                const paga = parseFloat(pagaInput);
+                const jali = parseFloat(jaliInput);
+                
+                const pagaCost = paga * 12.5;
+                const jaliCost = jali * 10;
+                const totalCost = pagaCost + jaliCost;
+                
+                document.getElementById('paga-cost').textContent = pagaCost.toFixed(2);
+                document.getElementById('jali-cost').textContent = jaliCost.toFixed(2);
+                document.getElementById('total-cost').textContent = totalCost.toFixed(2);
+            }
+        }
+    </script>
+</body>
+</html>
