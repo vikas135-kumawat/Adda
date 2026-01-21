@@ -135,7 +135,7 @@
     <div>
         <div class="cost-box">
             <h3>Cost Details</h3>
-            <div class="cost-item">Cost: ₹<span id="total-cost">0</span></div>
+            <div class="cost-item">Total Cost: ₹<span id="total-cost">0</span></div>
             <div class="cost-item">Paga Cost: ₹<span id="paga-cost">0</span></div>
             <div class="cost-item">Jali Cost: ₹<span id="jali-cost">0</span></div>
         </div>
@@ -178,8 +178,11 @@
                 const jali = L*2;
                 const cross = L*H;
                 const sidhi = cross;
-                const totalCost = paga * 17.5;
-                
+                let totalCost = paga * 17.5;
+                    if(jali > paga/2){
+                        totalCost +=( jali-(paga/2)) * 10;
+                    }
+
                 document.getElementById('result').innerHTML = 
                     'Area: ' + area.toFixed(2) + ' sq units<br>' +
                     'Adda Area: ' + adda_area.toFixed(2) + ' sq units<br>' +
